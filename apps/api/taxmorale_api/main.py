@@ -4,8 +4,9 @@ taxmorale public API.
 Serves the model, its evaluation results, the survey codebook, and aggregate
 compliance patterns from a versioned bundle built by pgd-project.
 
-Everything is same-origin behind Caddy (/, /insights, /api), so no CORS
-configuration is required or wanted.
+This process serves both the API and the built frontend, so /, /insights and
+/api are same-origin by construction and no CORS configuration is required or
+wanted. Traefik terminates TLS and routes the hostname here.
 """
 
 from __future__ import annotations

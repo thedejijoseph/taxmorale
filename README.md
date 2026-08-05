@@ -20,8 +20,7 @@ taxmorale/
 │   ├── api/     FastAPI service — /api, and serves the built frontend
 │   └── web/     Vite + React app — / (model card) and /insights
 ├── model/v1/    versioned artifact bundle, vendored from pgd-project
-├── Dockerfile   single image: builds the web app, runs the API
-└── Caddyfile    host reverse proxy (TLS, one origin)
+└── Dockerfile   single image: builds the web app, runs the API
 ```
 
 ## Surfaces
@@ -83,9 +82,10 @@ The container knows nothing about the domain or TLS. It listens on `$PORT`
 the hostname to it**. Point the Dokploy service at this repo; the git push
 triggers the build.
 
-`Caddyfile` is retained only for the case where the frontend and API are later
-split into separate services. With the current single-process design it is a
-redundant hop and can be deleted.
+There is no reverse proxy in this repo, and none is needed: one uvicorn process
+serves the frontend and the API together, so Traefik routes straight to it. If
+the two are ever split into separate services, that is the point to reintroduce
+a proxy for path routing.
 
 | Variable | Default | Purpose |
 |---|---|---|

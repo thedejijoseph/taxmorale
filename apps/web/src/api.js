@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-// Same-origin by design: the API sits behind the same Caddy vhost as this app,
+// Same-origin by design: one uvicorn process serves both this app and the API,
 // so a bare path is correct in production and the dev proxy handles it locally.
 const BASE = '/api/v1'
 
