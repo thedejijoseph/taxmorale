@@ -66,6 +66,17 @@ uv run python test_api.py        # exercises every route in-process
 cd apps/web && npm install && npm run dev
 ```
 
+To exercise the production path — one process serving both surfaces — build the
+frontend first, then run the API alone:
+
+```bash
+cd apps/web && npm run build      # emits apps/web/dist
+cd ../api && uv run uvicorn taxmorale_api.main:app --port 8000
+```
+
+The API serves `dist/` when it exists and falls back to `index.html` for
+client-side routes, so `/insights` survives a refresh or a direct link.
+
 ## Deployment
 
 One container, one origin. The image builds the frontend and serves it from the

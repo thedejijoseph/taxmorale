@@ -138,3 +138,5 @@ select {
   ol.ranked li { grid-template-columns: 1fr auto; }
   ol.ranked .rank-bar { display: none; }
 }
+
+.wrap-cell { white-space: normal; max-width: 22rem; }

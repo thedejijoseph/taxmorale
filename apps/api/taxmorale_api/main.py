@@ -265,5 +265,26 @@ def predict(request: PredictRequest):
 # Mounted last so it never shadows an API route. Absent in local API-only dev.
 
 _WEB_DIST = Path(__file__).resolve().parents[3] / "apps" / "web" / "dist"
+
 if _WEB_DIST.is_dir():
-    app.mount("/", StaticFiles(directory=_WEB_DIST, html=True), name="web")
+    app.mount("/assets", StaticFiles(directory=_WEB_DIST / "assets"), name="assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def spa(full_path: str):
+        """
+        Serve the SPA shell for client-side routes.
+
+        Registered last, so every API route above wins on match. Without this,
+        a direct load or refresh of /insights 404s: the router only exists once
+        index.html has booted, and there is no /insights/index.html on disk.
+        """
+        if full_path.startswith("api/"):
+            raise HTTPException(404, "Not found")
+
+        # Serve real files that happen to sit at the root (favicon, robots.txt).
+        candidate = (_WEB_DIST / full_path).resolve()
+        if (full_path and candidate.is_file()
+                and _WEB_DIST.resolve() in candidate.parents):
+            return FileResponse(candidate)
+
+        return FileResponse(_WEB_DIST / "index.html")

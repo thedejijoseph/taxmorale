@@ -1,7 +1,7 @@
-import { useState } from 'react'
 import {
   Bar, BarChart, CartesianGrid, ErrorBar, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts'
+import { useSearchParams } from 'react-router-dom'
 
 import { useApi } from '../api.js'
 
@@ -15,7 +15,12 @@ const GROUPINGS = [
 ]
 
 export default function Insights() {
-  const [by, setBy] = useState('region')
+  // Kept in the URL so a particular view can be linked to and shared.
+  const [params, setParams] = useSearchParams()
+  const by = GROUPINGS.some((g) => g.value === params.get('by'))
+    ? params.get('by')
+    : 'region'
+
   const { data, error, loading } = useApi(`/data/summary?by=${by}`)
 
   const chart = (data ?? []).map((g) => ({
@@ -24,6 +29,11 @@ export default function Insights() {
     // Recharts ErrorBar takes distances from the value, not absolute bounds.
     err: [(g.morale_rate - g.ci_low) * 100, (g.ci_high - g.morale_rate) * 100],
   }))
+
+  // Horizontal bars: education has 11 categories with labels long enough that
+  // an angled x-axis collides with itself. Reading categories down the y-axis
+  // scales to any label length.
+  const height = Math.max(240, chart.length * 44 + 40)
 
   return (
     <article className="stack">
@@ -39,7 +49,11 @@ export default function Insights() {
       <section>
         <div className="controls">
           <label htmlFor="grouping">Group by</label>
-          <select id="grouping" value={by} onChange={(e) => setBy(e.target.value)}>
+          <select
+            id="grouping"
+            value={by}
+            onChange={(e) => setParams({ by: e.target.value })}
+          >
             {GROUPINGS.map((g) => (
               <option key={g.value} value={g.value}>{g.label}</option>
             ))}
@@ -52,17 +66,42 @@ export default function Insights() {
         {chart.length > 0 && (
           <>
             <div className="chart">
-              <ResponsiveContainer width="100%" height={360}>
-                <BarChart data={chart} margin={{ top: 8, right: 16, bottom: 8, left: 8 }}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="label" interval={0} angle={-20} textAnchor="end" height={70} />
-                  <YAxis domain={[0, 100]} unit="%" />
-                  <Tooltip
-                    formatter={(v, name) => (name === 'rate' ? [`${v.toFixed(1)}%`, 'High morale'] : v)}
-                    labelFormatter={(l) => l}
+              <ResponsiveContainer width="100%" height={height}>
+                <BarChart
+                  data={chart}
+                  layout="vertical"
+                  margin={{ top: 8, right: 24, bottom: 8, left: 8 }}
+                >
+                  <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                  <XAxis type="number" domain={[0, 100]} unit="%" />
+                  <YAxis
+                    type="category"
+                    dataKey="label"
+                    width={190}
+                    interval={0}
+                    tick={{ fontSize: 12 }}
                   />
-                  <Bar dataKey="rate" fill="#2f6f4e" radius={[3, 3, 0, 0]}>
-                    <ErrorBar dataKey="err" width={4} strokeWidth={1.5} stroke="#1c3f2d" />
+                  <Tooltip
+                    cursor={{ fill: 'rgba(127,127,127,0.12)' }}
+                    formatter={(v) => [`${v.toFixed(1)}%`, 'High morale']}
+                  />
+                  {/* Animation off: React 18's StrictMode double-mount strands
+                      Recharts' enter animation, leaving bars at zero length.
+                      A static chart is also the right call for reference data. */}
+                  <Bar
+                    dataKey="rate"
+                    fill="#2f6f4e"
+                    radius={[0, 3, 3, 0]}
+                    isAnimationActive={false}
+                    barSize={22}
+                  >
+                    <ErrorBar
+                      dataKey="err"
+                      direction="x"
+                      width={4}
+                      strokeWidth={1.5}
+                      stroke="#8fd3ae"
+                    />
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
@@ -76,7 +115,7 @@ export default function Insights() {
                 <tbody>
                   {chart.map((g) => (
                     <tr key={g.label}>
-                      <td>{g.label}</td>
+                      <td className="wrap-cell">{g.label}</td>
                       <td>{g.rate.toFixed(1)}%</td>
                       <td className="muted">
                         {(g.ci_low * 100).toFixed(1)}–{(g.ci_high * 100).toFixed(1)}%
