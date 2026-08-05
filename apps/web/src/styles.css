@@ -54,7 +54,9 @@ body {
 .site-header nav a:hover { color: var(--ink); }
 .site-header nav a.active { color: var(--ink); border-bottom-color: var(--accent); }
 
-main { padding-block: 2.5rem 4rem; }
+/* main also carries .wrap, whose `padding` shorthand outranks a bare element
+   selector — so this must be at least as specific to apply. */
+main.wrap { padding-block: 2.5rem 4rem; }
 
 /* typography */
 h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.2; margin: 0 0 0.6rem; letter-spacing: -0.02em; }

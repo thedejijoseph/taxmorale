@@ -1,0 +1,243 @@
+<!doctype html>
+<!--
+  GitHub Pages billboard for taxmorale.
+  Served from the repository root at https://thedejijoseph.github.io/taxmorale/
+
+  Deliberately a single self-contained file: no build step, no dependencies, no
+  API calls. Its job is to stay up and point at the live app even if the VPS
+  hosting that app is down.
+
+  The figures below are hardcoded from model bundle v1. If a new bundle is
+  vendored into model/, update them here too — nothing checks this page against
+  the bundle. Source: model/v1/manifest.json and data/feature_importances.csv.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>taxmorale — predicting tax morale in Nigeria</title>
+<meta name="description" content="A machine learning model of tax morale, built on the NESG Nigeria Tax &amp; Subsidy Perception Survey of 15,043 households.">
+<meta name="author" content="Deji Joseph">
+
+<meta property="og:title" content="taxmorale — predicting tax morale in Nigeria">
+<meta property="og:description" content="A machine learning model of tax morale, built on a nationally representative survey of 15,043 Nigerian households.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thedejijoseph.github.io/taxmorale/">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+
+<style>
+  :root {
+    --ink: #1a1c1a;
+    --muted: #5f6b62;
+    --line: #dfe4e0;
+    --bg: #fbfcfb;
+    --panel: #fff;
+    --accent: #2f6f4e;
+    --accent-soft: #eaf3ee;
+    --warn-bg: #fdf6e7;
+    --warn-line: #e6d3a3;
+    /* Text sitting on --accent. Flips with the theme: the dark-mode accent is a
+       light green, on which white text fails contrast. */
+    --on-accent: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e8ebe9;
+      --muted: #9aa79f;
+      --line: #2c322e;
+      --bg: #141715;
+      --panel: #1a1e1c;
+      --accent: #6cc094;
+      --accent-soft: #1b2a22;
+      --warn-bg: #2a2418;
+      --warn-line: #4d4126;
+      --on-accent: #10231a;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 54rem; margin: 0 auto; padding: 0 1.25rem; }
+
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; justify-content: space-between; align-items: baseline;
+                 gap: 1rem; flex-wrap: wrap; padding-block: 1.1rem; }
+  .brand { font-weight: 650; font-size: 1.1rem; letter-spacing: -0.01em; }
+  .brand span { color: var(--accent); }
+  .byline { color: var(--muted); font-size: 0.86rem; }
+
+  /* main also carries .wrap, whose `padding` shorthand outranks a bare
+     element selector — so this must be at least as specific to apply. */
+  main.wrap { padding-block: 3rem 4rem; }
+  section + section { margin-top: 3rem; }
+
+  h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.15;
+       letter-spacing: -0.025em; margin: 0 0 0.75rem; }
+  h2 { font-size: 1.1rem; letter-spacing: -0.01em; margin: 0 0 0.9rem; }
+  .lede { font-size: 1.1rem; color: var(--muted); margin: 0; max-width: 40rem; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.9rem; }
+  .btn {
+    display: inline-block; text-decoration: none; font-size: 0.95rem; font-weight: 550;
+    padding: 0.62rem 1.15rem; border-radius: 7px; border: 1px solid var(--line);
+    color: var(--ink); background: var(--panel);
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn-primary:hover { filter: brightness(1.08); }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 1.5rem 1rem; margin: 0; padding: 1.4rem 0; border-block: 1px solid var(--line);
+  }
+  .stats div { border-left: 2px solid var(--accent-soft); padding-left: 0.85rem; }
+  .stats dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em;
+              color: var(--muted); }
+  .stats dd { margin: 0.2rem 0 0; font-size: 1.45rem; font-weight: 620;
+              letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stats dd small { display: block; font-size: 0.78rem; font-weight: 400;
+                    color: var(--muted); letter-spacing: 0; margin-top: 0.15rem; }
+
+  ol.ranked { list-style: none; margin: 0; padding: 0; }
+  ol.ranked li { display: grid; grid-template-columns: 1.6rem 1fr auto;
+                 gap: 0.75rem; align-items: baseline; padding: 0.42rem 0;
+                 border-bottom: 1px solid var(--line); }
+  ol.ranked li:last-child { border-bottom: 0; }
+  ol.ranked .n { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  ol.ranked .v { color: var(--muted); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+
+  .callout { background: var(--warn-bg); border: 1px solid var(--warn-line);
+             border-radius: 8px; padding: 1.1rem 1.25rem; }
+  .callout h2 { margin-bottom: 0.45rem; }
+  .callout p { margin: 0; font-size: 0.93rem; }
+
+  blockquote { margin: 0; padding: 0.85rem 1.1rem; border-left: 3px solid var(--accent);
+               background: var(--accent-soft); border-radius: 0 7px 7px 0;
+               font-size: 0.9rem; line-height: 1.55; }
+
+  a { color: var(--accent); }
+  p { max-width: 44rem; }
+  .note { color: var(--muted); font-size: 0.88rem; }
+
+  footer { border-top: 1px solid var(--line); padding-block: 1.6rem 2.5rem; }
+  footer p { color: var(--muted); font-size: 0.86rem; margin: 0 0 0.4rem; }
+</style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">taxmorale<span>.</span></div>
+    <div class="byline">Deji Joseph · PGD Computer Science · University of Abuja</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h1>Predicting tax morale in Nigeria</h1>
+    <p class="lede">
+      A machine learning model of <strong>tax morale</strong> — the intrinsic
+      motivation to pay taxes honestly — trained on a nationally representative
+      survey of 15,043 Nigerian households.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://taxmorale.thedejijoseph.com">Open the interactive app →</a>
+      <a class="btn" href="https://taxmorale.thedejijoseph.com/api/docs">API reference</a>
+      <a class="btn" href="https://github.com/thedejijoseph/taxmorale">Source on GitHub</a>
+    </div>
+  </section>
+
+  <section>
+    <dl class="stats">
+      <div>
+        <dt>Best model</dt>
+        <dd>81.9%<small>Gradient Boosting accuracy</small></dd>
+      </div>
+      <div>
+        <dt>F1-score</dt>
+        <dd>0.881<small>ROC-AUC 0.842</small></dd>
+      </div>
+      <div>
+        <dt>Respondents</dt>
+        <dd>15,043<small>62 engineered features</small></dd>
+      </div>
+      <div>
+        <dt>High morale</dt>
+        <dd>73.7%<small>believe evading tax is wrong</small></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>What predicts tax morale</h2>
+    <ol class="ranked">
+      <li><span class="n">1</span><span>Expected penalty for tax evasion</span><span class="v">47.8%</span></li>
+      <li><span class="n">2</span><span>Perceived obligation to pay taxes</span><span class="v">5.3%</span></li>
+      <li><span class="n">3</span><span>Expected living condition in a year</span><span class="v">4.1%</span></li>
+      <li><span class="n">4</span><span>Satisfaction with state government services</span><span class="v">3.4%</span></li>
+      <li><span class="n">5</span><span>Perceived tax burden</span><span class="v">3.1%</span></li>
+    </ol>
+    <p class="note">
+      Deterrence dominates: the expected penalty for evasion carries more weight
+      than every other factor combined. Demographic characteristics such as
+      gender and education do not appear in the top ten at all. Geopolitical zone
+      does, at tenth — and not along the usual north–south lines, with the
+      South-West recording the lowest morale (64.0%) and the South-East the
+      highest (79.1%).
+    </p>
+  </section>
+
+  <section class="callout">
+    <h2>What this model does not tell you</h2>
+    <p>
+      It predicts a self-reported <em>attitude</em> toward tax evasion, not
+      observed compliance behaviour. Its probabilities are uncalibrated, and it
+      has not been audited for fairness across regions, gender, or education.
+      It is exploratory research output and must not be used to make decisions
+      about individuals.
+    </p>
+  </section>
+
+  <section>
+    <h2>Data and citation</h2>
+    <p>
+      Built on the NESG Nigeria Tax &amp; Subsidy Perception Survey (2018–2019),
+      openly available for academic research from the International Centre for
+      Tax and Development, and funded by the Bill &amp; Melinda Gates Foundation.
+      Reusing the data requires citing its creators:
+    </p>
+    <blockquote>
+      McCulloch, N., &amp; Moerenhout, T. (2019). <em>Nigeria Tax and Subsidy
+      Perception Survey Dataset</em> [Data set]. Nigerian Economic Summit Group
+      (NESG) and International Centre for Tax and Development (ICTD), funded by
+      the Bill &amp; Melinda Gates Foundation.
+      <a href="https://www.ictd.ac/datasets/">ictd.ac/datasets</a>
+    </blockquote>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p>
+    Code and model released under the MIT licence. The survey data keeps its own
+    open-access research terms — citing this page alone does not satisfy the
+    attribution requirement.
+  </p>
+  <p>
+    <a href="https://taxmorale.thedejijoseph.com">Live app</a> ·
+    <a href="https://github.com/thedejijoseph/taxmorale">Repository</a> ·
+    <a href="https://github.com/thedejijoseph/taxmorale/blob/main/DATA-LICENCE.md">Data licence</a>
+  </p>
+</footer>
+</body>
+</html>
