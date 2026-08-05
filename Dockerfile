@@ -20,10 +20,13 @@ RUN npm run build
 FROM python:3.12-slim AS runtime
 
 # Match the interpreter the bundle was built and pickled with (see manifest.json).
+# Both paths must be explicit: the package is pip-installed into site-packages,
+# so paths resolved relative to its source location do not point into /app.
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     TAXMORALE_MODEL_ROOT=/app/model \
     TAXMORALE_BUNDLE_VERSION=v1 \
+    TAXMORALE_WEB_DIST=/app/apps/web/dist \
     PORT=8000
 
 WORKDIR /app

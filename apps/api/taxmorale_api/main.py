@@ -11,7 +11,9 @@ wanted. Traefik terminates TLS and routes the hostname here.
 
 from __future__ import annotations
 
+import logging
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -264,7 +266,18 @@ def predict(request: PredictRequest):
 # ── static frontend ──────────────────────────────────────────────────────────
 # Mounted last so it never shadows an API route. Absent in local API-only dev.
 
-_WEB_DIST = Path(__file__).resolve().parents[3] / "apps" / "web" / "dist"
+# Resolved from the source tree for local development. That path is wrong once
+# the package is pip-installed — it then lives in site-packages, nowhere near
+# the repo — so the container sets TAXMORALE_WEB_DIST explicitly. Getting this
+# wrong is silent: the mount is skipped and every non-API path 404s as JSON.
+_DEFAULT_WEB_DIST = Path(__file__).resolve().parents[3] / "apps" / "web" / "dist"
+_WEB_DIST = Path(os.environ.get("TAXMORALE_WEB_DIST", _DEFAULT_WEB_DIST))
+
+if not _WEB_DIST.is_dir():
+    logging.getLogger("uvicorn.error").warning(
+        "No frontend build at %s — serving the API only. Run `npm run build` in "
+        "apps/web, or set TAXMORALE_WEB_DIST to the built directory.", _WEB_DIST
+    )
 
 if _WEB_DIST.is_dir():
     app.mount("/assets", StaticFiles(directory=_WEB_DIST / "assets"), name="assets")
