@@ -78,8 +78,20 @@ docker build -t taxmorale .
 docker run -p 8000:8000 taxmorale
 ```
 
-On the VPS, a post-receive git hook builds the image and restarts the container;
-Caddy terminates TLS and reverse-proxies the domain to it. See `Caddyfile`.
+The container knows nothing about the domain or TLS. It listens on `$PORT`
+(default `8000`) and **Traefik, managed by Dokploy, terminates TLS and routes
+the hostname to it**. Point the Dokploy service at this repo; the git push
+triggers the build.
+
+`Caddyfile` is retained only for the case where the frontend and API are later
+split into separate services. With the current single-process design it is a
+redundant hop and can be deleted.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `PORT` | `8000` | Port the app listens on |
+| `TAXMORALE_MODEL_ROOT` | `/app/model` | Where bundles live |
+| `TAXMORALE_BUNDLE_VERSION` | `v1` | Which bundle to serve |
 
 ## Licence and attribution
 

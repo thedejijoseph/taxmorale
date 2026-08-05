@@ -1,8 +1,11 @@
 # Single image: builds the web app, then serves it and the API from one process.
 #
-# One origin, one container. Caddy on the host terminates TLS and reverse-proxies
-# the whole domain here, so /, /insights and /api are same-origin by construction
-# and no CORS configuration exists anywhere.
+# One origin, one container. The container knows nothing about the domain or
+# TLS — Traefik (managed by Dokploy) terminates TLS and routes the hostname to
+# the port below. Because a single process serves /, /insights and /api, they
+# are same-origin by construction and no CORS configuration exists anywhere.
+#
+# The listen port is configurable via PORT so the platform can assign it.
 
 # ── stage 1: build the frontend ──────────────────────────────────────────────
 FROM node:22-alpine AS web
@@ -20,7 +23,8 @@ FROM python:3.12-slim AS runtime
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     TAXMORALE_MODEL_ROOT=/app/model \
-    TAXMORALE_BUNDLE_VERSION=v1
+    TAXMORALE_BUNDLE_VERSION=v1 \
+    PORT=8000
 
 WORKDIR /app
 
@@ -40,7 +44,9 @@ USER taxmorale
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-    CMD python -c "import urllib.request,sys; \
-sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4).status==200 else 1)"
+    CMD python -c "import os,sys,urllib.request; \
+sys.exit(0 if urllib.request.urlopen(f\"http://127.0.0.1:{os.environ.get('PORT','8000')}/api/health\", timeout=4).status==200 else 1)"
 
-CMD ["uvicorn", "taxmorale_api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Shell form so ${PORT} is expanded at run time; exec so uvicorn is PID 1 and
+# receives the platform's stop signals directly.
+CMD exec uvicorn taxmorale_api.main:app --host 0.0.0.0 --port "${PORT:-8000}"
