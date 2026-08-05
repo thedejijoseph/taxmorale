@@ -1,0 +1,63 @@
+feature,importance,label,question
+q33,0.478149403763238,Expected Penalty for Evasion,Penalty when getting caught for not paying taxes (perception)
+q42a,0.053497885831626235,Obligation to Pay Taxes,Citizens must pay their taxes to the Government for the country to develop
+q17,0.04068640113615554,Expected Living Cond. (1yr),Expectation living condition in 1 year compared to today
+q38,0.03359696554060013,State Service Satisfaction,Satisfaction with way the LGA has spent money collected from levies
+q27,0.030725440572748324,Tax Burden Level,What is your opinion about how much taks you are required to pay?
+q31,0.02937612317882416,Perceived Evasion Frequency,Frequency that people in Nigeria avoid paying taxes to government
+q40,0.023961793712325617,Tax Situation Better/Worse,Quality of government services provided by State Govnmt compared to 3 yrs ago
+q28a,0.018780854436154487,Ease: Finding Out Taxes Owed,Ease of finding out what taxes and fees should be paid to the government
+q19,0.018347910842790867,Expected National Economy (1yr),Expectation country's economic condition in 1 year compared to today
+region,0.016656282281760432,Geopolitical Zone,Region (Nigeria)
+q15,0.016254664799753564,Living Cond. vs Other Nigerians,Description present living condition compared to other Nigerians
+q37,0.01604426288045139,Fed. Service Satisfaction,Satisfaction with the way the State administration has spent tax money
+q29a,0.014697009398697374,Difficulty: Filing,Ease of avoiding paying the full amount of income tax
+q6,0.014577115074413546,Marital Status,Marital status
+q61,0.013714519989093442,Confidence in Tax System,"If you would make a complaint, how confident are you it would be handled fairly?"
+q30a,0.011345789220462374,Rich Pay Taxes?,Do community members actually pay full amount of income tax
+q36a,0.010102560990051428,Roads Satisfaction,Opinion about services in the area: Schools
+gender,0.009834116220896865,Gender,Gender to interview
+q36e,0.009423927232834674,Water Satisfaction,Opinion about services in the area: Street cleaning
+q30b,0.009310511583089697,Businesses Pay?,Do community members actually pay full amount of land use or property taxes
+q42b,0.009258075396291074,Govt Spends Taxes Well,Government can find resources for development from other non-tax sources
+urbanization,0.008751517564555163,Urban/Rural,Urban/Rural
+q36f,0.007958070725768748,Security Satisfaction,Opinion about services in the area: Public toilet
+q30d,0.00794221810522268,Politicians Pay?,Do community members actually pay full amount of tenement rates
+q44,0.007507843010781128,Taxes vs Services Statement,Pay higher taxes for better services (S1) or lower taxes for worse services (S2)
+q13e,0.006630209943403013,Used Road Repairs,"Household ownership of motorbike, okada, keke"
+q28c,0.006173718393478391,Ease: Business Tax,Ease of avoiding paying income or property taxes
+q30e,0.006061332935460035,Ordinary People Pay?,Do community members actually pay full amount of market taxes and levies
+q16,0.0057238081291099445,Living Cond. vs Last Year,Description present living condition compared to 1 year ago?
+q30c,0.005417597293381656,Professionals Pay?,Do community members actually pay full amount of business premises registration
+q18,0.00484896522290066,National Economy vs Last Year,Country's current economic condition compared to 1 year ago
+q1b,0.0046366755266871494,Age Range,Age range
+q14a,0.004142921965296965,Quality of Life,Description own present living conditions
+q28b,0.003849689930799112,Ease: VAT,Ease of finding out how government uses tax revenue
+q7,0.0035169719405703345,Education Level,What is the highest level of education you yourself have completed?
+q36b,0.0032109418268648133,Schools Satisfaction,Opinion about services in the area: Health clinic
+q36c,0.0031802927724045916,Hospitals Satisfaction,Opinion about services in the area: Water supply
+q51,0.0027642781725632404,State Govt Trust,State Government acts more for good of Nigerian people or its own interest?
+q11,0.0027186303364061543,Knows a Tax Office,Ownership of bank account in household
+q29b,0.002632229767997751,Difficulty: Paying,Ease of avoiding paying the full amount of land use or property taxes
+q8,0.002560097248536181,Paid Employment,Paid employment
+q41,0.002305149373544758,Paid More Than Required,Presence of bank or ATM in the area
+q29e,0.0022235069397572096,Difficulty: Appeals,Ease of avoiding paying the full amount of market taxes and levies
+q22,0.002216734578638768,Has Paid Taxes,Have you ever refused to pay a taks or fee to the government?
+q47,0.002166993386953665,Gender Fairness,Do tax officials treat men and women the same?
+q29d,0.002043105460671313,Difficulty: Refunds,Ease of avoiding paying the full amount of tenement rates
+q39,0.0020196792598268197,Paying More/Less Tax,Pay more or less tax now compared to three years ago?
+q50,0.0020038587202288257,Federal Govt Trust,Federal Government acts more for good of Nigerian people or its own interest?
+q36d,0.00178267865869458,Electricity Satisfaction,Opinion about services in the area: Garbage collection
+q52,0.0017350821295028568,LGA Trust,LGA acts more for good of Nigerian people or its own interest?
+q29c,0.0008834013476963404,Difficulty: Receipts,Ease of avoiding paying the full amount of business premises registration
+q13b,0.0008357536740192042,Used School,Household ownership of generator
+q46,0.0005561107592187181,Religious Fairness,Do tax officials treat people from all religions the same?
+q45,0.00037392210481891435,Ethnic Fairness,Do tax officials treat all ethnic groups the same?
+q13d,0.00018148852674248987,Used Electricity,Household ownership of bicycle
+q13a,8.119547637458374e-05,Used Hospital,Household ownership of radio or TV
+q13c,2.17147088641446e-05,Used Water Supply,Household ownership of cellphone /mobile phone
+q20a,0.0,Liable: Income Tax,Required to pay general sales tax or VAT - awareness
+q20c,0.0,Liable: Business Tax,Required to pay personal income tax (self-assessment) - awareness
+q20b,0.0,Liable: VAT,Required to pay personal income tax (PAYE) - awareness
+q20d,0.0,Liable: Land Tax,Required to pay land use or property taxes - awareness
+q20e,0.0,Liable: LGA Levy,Required to pay business premises registration fee - awareness

@@ -1,0 +1,28 @@
+# Host-side reverse proxy. Caddy terminates TLS (certificate obtained
+# automatically) and forwards the whole domain to the single app container.
+#
+# Path routing lives inside the app, not here: FastAPI owns /api and serves the
+# built SPA for everything else. That keeps / , /insights and /api on one
+# origin, so no CORS configuration is needed anywhere in the stack.
+
+taxmorale.thedejijoseph.com {
+	encode zstd gzip
+
+	# Long-lived caching for fingerprinted build assets only.
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	# API responses are small and cheap to regenerate; never cache them.
+	@api path /api/*
+	header @api Cache-Control "no-store"
+
+	reverse_proxy 127.0.0.1:8000 {
+		health_uri /api/health
+		health_interval 30s
+	}
+
+	log {
+		output file /var/log/caddy/taxmorale.log
+		format json
+	}
+}

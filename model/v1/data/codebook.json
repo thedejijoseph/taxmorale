@@ -1,0 +1,1010 @@
+{
+  "gender": {
+    "variable": "gender",
+    "question": "Gender to interview",
+    "short_label": "Gender",
+    "options": {
+      "1": "male",
+      "2": "female"
+    },
+    "non_response_codes": []
+  },
+  "urbanization": {
+    "variable": "urbanization",
+    "question": "Urban/Rural",
+    "short_label": "Urban/Rural",
+    "options": {
+      "1": "Urban",
+      "2": "Rural"
+    },
+    "non_response_codes": []
+  },
+  "q1b": {
+    "variable": "q1b",
+    "question": "Age range",
+    "short_label": "Age Range",
+    "options": {
+      "1": "18-24",
+      "2": "25-31",
+      "3": "32-38",
+      "4": "39-44",
+      "5": "45-51",
+      "6": "52 and above"
+    },
+    "non_response_codes": []
+  },
+  "q7": {
+    "variable": "q7",
+    "question": "What is the highest level of education you yourself have completed?",
+    "short_label": "Education Level",
+    "options": {
+      "0": "No formal schooling",
+      "1": "Informal schooling only (including Koranic schooling)",
+      "2": "Some primary schooling",
+      "3": "Primary school completed",
+      "4": "Some secondary school / high school",
+      "5": "Secondary school completed",
+      "6": "OND",
+      "7": "National Certificate of Education (NCE)",
+      "8": "HND",
+      "9": "Some university",
+      "10": "University completed",
+      "11": "Post-graduate",
+      "98": "Don’t know",
+      "99": "Refuse"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q8": {
+    "variable": "q8",
+    "question": "Paid employment",
+    "short_label": "Paid Employment",
+    "options": {
+      "1": "No (not looking)",
+      "2": "No (looking)",
+      "3": "Yes, part time",
+      "4": "Yes, full time",
+      "98": "Don’t know"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "q6": {
+    "variable": "q6",
+    "question": "Marital status",
+    "short_label": "Marital Status",
+    "options": {
+      "1": "Never married",
+      "2": "Cohabiting, but not married",
+      "3": "Married, 1 wife OR husband",
+      "4": "Married, multiple wives",
+      "5": "Divorced",
+      "6": "Widowed",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      99
+    ]
+  },
+  "q50": {
+    "variable": "q50",
+    "question": "Federal Government acts more for good of Nigerian people or its own interest?",
+    "short_label": "Federal Govt Trust",
+    "options": {
+      "1": "Act more for the good of the Nigerian people",
+      "2": "Act more for its own interests?",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q51": {
+    "variable": "q51",
+    "question": "State Government acts more for good of Nigerian people or its own interest?",
+    "short_label": "State Govt Trust",
+    "options": {
+      "1": "Acts more for the good of the people of this State",
+      "2": "Act more for its own interests",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q52": {
+    "variable": "q52",
+    "question": "LGA acts more for good of Nigerian people or its own interest?",
+    "short_label": "LGA Trust",
+    "options": {
+      "1": "Acts more  for the good of the local people",
+      "2": "Act more for its own interests",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q42a": {
+    "variable": "q42a",
+    "question": "Citizens must pay their taxes to the Government for the country to develop",
+    "short_label": "Obligation to Pay Taxes",
+    "options": {
+      "1": "Disagree",
+      "2": "Neither Agree nor Disagree",
+      "3": "Agree",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q42b": {
+    "variable": "q42b",
+    "question": "Government can find resources for development from other non-tax sources",
+    "short_label": "Govt Spends Taxes Well",
+    "options": {
+      "1": "Disagree",
+      "2": "Neither Agree nor Disagree",
+      "3": "Agree",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q36a": {
+    "variable": "q36a",
+    "question": "Opinion about services in the area: Schools",
+    "short_label": "Roads Satisfaction",
+    "options": {
+      "0": "No such Services in my area",
+      "1": "Very Dissatisfied",
+      "2": "Somewhat Dissatisfied",
+      "3": "Neither Satisfied nor Dissatisfied",
+      "4": "Somewhat Satisfied",
+      "5": "Very Satisfied",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q36b": {
+    "variable": "q36b",
+    "question": "Opinion about services in the area: Health clinic",
+    "short_label": "Schools Satisfaction",
+    "options": {
+      "0": "No such Services in my area",
+      "1": "Very Dissatisfied",
+      "2": "Somewhat Dissatisfied",
+      "3": "Neither Satisfied nor Dissatisfied",
+      "4": "Somewhat Satisfied",
+      "5": "Very Satisfied",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q36c": {
+    "variable": "q36c",
+    "question": "Opinion about services in the area: Water supply",
+    "short_label": "Hospitals Satisfaction",
+    "options": {
+      "0": "No such Services in my area",
+      "1": "Very Dissatisfied",
+      "2": "Somewhat Dissatisfied",
+      "3": "Neither Satisfied nor Dissatisfied",
+      "4": "Somewhat Satisfied",
+      "5": "Very Satisfied",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q36d": {
+    "variable": "q36d",
+    "question": "Opinion about services in the area: Garbage collection",
+    "short_label": "Electricity Satisfaction",
+    "options": {
+      "0": "No such Services in my area",
+      "1": "Very Dissatisfied",
+      "2": "Somewhat Dissatisfied",
+      "3": "Neither Satisfied nor Dissatisfied",
+      "4": "Somewhat Satisfied",
+      "5": "Very Satisfied",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q36e": {
+    "variable": "q36e",
+    "question": "Opinion about services in the area: Street cleaning",
+    "short_label": "Water Satisfaction",
+    "options": {
+      "0": "No such Services in my area",
+      "1": "Very Dissatisfied",
+      "2": "Somewhat Dissatisfied",
+      "3": "Neither Satisfied nor Dissatisfied",
+      "4": "Somewhat Satisfied",
+      "5": "Very Satisfied",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q36f": {
+    "variable": "q36f",
+    "question": "Opinion about services in the area: Public toilet",
+    "short_label": "Security Satisfaction",
+    "options": {
+      "0": "No such Services in my area",
+      "1": "Very Dissatisfied",
+      "2": "Somewhat Dissatisfied",
+      "3": "Neither Satisfied nor Dissatisfied",
+      "4": "Somewhat Satisfied",
+      "5": "Very Satisfied",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q37": {
+    "variable": "q37",
+    "question": "Satisfaction with the way the State administration has spent tax money",
+    "short_label": "Fed. Service Satisfaction",
+    "options": {
+      "1": "Not at all Satisfied",
+      "2": "Not Very Satisfied",
+      "3": "Neither Satisfied nor Dissatisfied",
+      "4": "Somewhat Satisfied",
+      "5": "Very Satisfied",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q38": {
+    "variable": "q38",
+    "question": "Satisfaction with way the LGA has spent money collected from levies",
+    "short_label": "State Service Satisfaction",
+    "options": {
+      "1": "Not at all Satisfied",
+      "2": "Not Very Satisfied",
+      "3": "Neither Satisfied nor Dissatisfied",
+      "4": "Somewhat Satisfied",
+      "5": "Very Satisfied",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q14a": {
+    "variable": "q14a",
+    "question": "Description own present living conditions",
+    "short_label": "Quality of Life",
+    "options": {
+      "1": "Very Bad",
+      "2": "Fairly Bad",
+      "3": "Neither good nor bad",
+      "4": "Fairly Good",
+      "5": "Very good",
+      "98": "Don't know"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "q15": {
+    "variable": "q15",
+    "question": "Description present living condition compared to other Nigerians",
+    "short_label": "Living Cond. vs Other Nigerians",
+    "options": {
+      "1": "Much worse",
+      "2": "Worse",
+      "3": "Same",
+      "4": "Better",
+      "5": "Much better",
+      "98": "Don’t know"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "q16": {
+    "variable": "q16",
+    "question": "Description present living condition compared to 1 year ago?",
+    "short_label": "Living Cond. vs Last Year",
+    "options": {
+      "1": "Much worse",
+      "2": "Worse",
+      "3": "Same",
+      "4": "Better",
+      "5": "Much better",
+      "98": "Don’t know"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "q17": {
+    "variable": "q17",
+    "question": "Expectation living condition in 1 year compared to today",
+    "short_label": "Expected Living Cond. (1yr)",
+    "options": {
+      "1": "Much worse",
+      "2": "Worse",
+      "3": "Same",
+      "4": "Better",
+      "5": "Much better",
+      "98": "Don’t know"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "q18": {
+    "variable": "q18",
+    "question": "Country's current economic condition compared to 1 year ago",
+    "short_label": "National Economy vs Last Year",
+    "options": {
+      "1": "Much worse",
+      "2": "Worse",
+      "3": "Same",
+      "4": "Better",
+      "5": "Much better",
+      "98": "Don’t know"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "q19": {
+    "variable": "q19",
+    "question": "Expectation country's economic condition in 1 year compared to today",
+    "short_label": "Expected National Economy (1yr)",
+    "options": {
+      "1": "Much worse",
+      "2": "Worse",
+      "3": "Same",
+      "4": "Better",
+      "5": "Much better",
+      "98": "Don’t know"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "q13a": {
+    "variable": "q13a",
+    "question": "Household ownership of radio or TV",
+    "short_label": "Used Hospital",
+    "options": {
+      "1": "Yes",
+      "2": "No",
+      "98": "Don’t know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q13b": {
+    "variable": "q13b",
+    "question": "Household ownership of generator",
+    "short_label": "Used School",
+    "options": {
+      "1": "Yes",
+      "2": "No",
+      "98": "Don’t know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q13c": {
+    "variable": "q13c",
+    "question": "Household ownership of cellphone /mobile phone",
+    "short_label": "Used Water Supply",
+    "options": {
+      "1": "Yes",
+      "2": "No",
+      "98": "Don’t know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q13d": {
+    "variable": "q13d",
+    "question": "Household ownership of bicycle",
+    "short_label": "Used Electricity",
+    "options": {
+      "1": "Yes",
+      "2": "No",
+      "98": "Don’t know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q13e": {
+    "variable": "q13e",
+    "question": "Household ownership of motorbike, okada, keke",
+    "short_label": "Used Road Repairs",
+    "options": {
+      "1": "Yes",
+      "2": "No",
+      "98": "Don’t know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q27": {
+    "variable": "q27",
+    "question": "What is your opinion about how much taks you are required to pay?",
+    "short_label": "Tax Burden Level",
+    "options": {
+      "1": "I don’t pay any tax",
+      "2": "It is not a significant burden on me at all",
+      "3": "It is a burden but not a major one",
+      "4": "It is a very significant burden on me",
+      "98": "Don’t know"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "q28a": {
+    "variable": "q28a",
+    "question": "Ease of finding out what taxes and fees should be paid to the government",
+    "short_label": "Ease: Finding Out Taxes Owed",
+    "options": {
+      "1": "Very Difficult",
+      "2": "Difficult",
+      "3": "Easy",
+      "4": "Very easy",
+      "77": "Don’t have to pay taxes",
+      "98": "Don't Know"
+    },
+    "non_response_codes": [
+      77,
+      98
+    ]
+  },
+  "q28b": {
+    "variable": "q28b",
+    "question": "Ease of finding out how government uses tax revenue",
+    "short_label": "Ease: VAT",
+    "options": {
+      "1": "Very Difficult",
+      "2": "Difficult",
+      "3": "Easy",
+      "4": "Very easy",
+      "77": "Don’t have to pay taxes",
+      "98": "Don't Know"
+    },
+    "non_response_codes": [
+      77,
+      98
+    ]
+  },
+  "q28c": {
+    "variable": "q28c",
+    "question": "Ease of avoiding paying income or property taxes",
+    "short_label": "Ease: Business Tax",
+    "options": {
+      "1": "Very Difficult",
+      "2": "Difficult",
+      "3": "Easy",
+      "4": "Very easy",
+      "77": "Don’t have to pay taxes",
+      "98": "Don't Know"
+    },
+    "non_response_codes": [
+      77,
+      98
+    ]
+  },
+  "q29a": {
+    "variable": "q29a",
+    "question": "Ease of avoiding paying the full amount of income tax",
+    "short_label": "Difficulty: Filing",
+    "options": {
+      "1": "Difficult",
+      "2": "Neither easy nor difficult",
+      "3": "Easy",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q29b": {
+    "variable": "q29b",
+    "question": "Ease of avoiding paying the full amount of land use or property taxes",
+    "short_label": "Difficulty: Paying",
+    "options": {
+      "1": "Difficult",
+      "2": "Neither easy nor difficult",
+      "3": "Easy",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q29c": {
+    "variable": "q29c",
+    "question": "Ease of avoiding paying the full amount of business premises registration",
+    "short_label": "Difficulty: Receipts",
+    "options": {
+      "1": "Difficult",
+      "2": "Neither easy nor difficult",
+      "3": "Easy",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q29d": {
+    "variable": "q29d",
+    "question": "Ease of avoiding paying the full amount of tenement rates",
+    "short_label": "Difficulty: Refunds",
+    "options": {
+      "1": "Difficult",
+      "2": "Neither easy nor difficult",
+      "3": "Easy",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q29e": {
+    "variable": "q29e",
+    "question": "Ease of avoiding paying the full amount of market taxes and levies",
+    "short_label": "Difficulty: Appeals",
+    "options": {
+      "1": "Difficult",
+      "2": "Neither easy nor difficult",
+      "3": "Easy",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q30a": {
+    "variable": "q30a",
+    "question": "Do community members actually pay full amount of income tax",
+    "short_label": "Rich Pay Taxes?",
+    "options": {
+      "1": "Never",
+      "2": "They hardly pay",
+      "3": "Sometimes",
+      "4": "Most of the time",
+      "5": "Always",
+      "77": "We do not have this tax in this community",
+      "98": "Don’t know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      77,
+      98,
+      99
+    ]
+  },
+  "q30b": {
+    "variable": "q30b",
+    "question": "Do community members actually pay full amount of land use or property taxes",
+    "short_label": "Businesses Pay?",
+    "options": {
+      "1": "Never",
+      "2": "They hardly pay",
+      "3": "Sometimes",
+      "4": "Most of the time",
+      "5": "Always",
+      "77": "We do not have this tax in this community",
+      "98": "Don’t know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      77,
+      98,
+      99
+    ]
+  },
+  "q30c": {
+    "variable": "q30c",
+    "question": "Do community members actually pay full amount of business premises registration",
+    "short_label": "Professionals Pay?",
+    "options": {
+      "1": "Never",
+      "2": "They hardly pay",
+      "3": "Sometimes",
+      "4": "Most of the time",
+      "5": "Always",
+      "77": "We do not have this tax in this community",
+      "98": "Don’t know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      77,
+      98,
+      99
+    ]
+  },
+  "q30d": {
+    "variable": "q30d",
+    "question": "Do community members actually pay full amount of tenement rates",
+    "short_label": "Politicians Pay?",
+    "options": {
+      "1": "Never",
+      "2": "They hardly pay",
+      "3": "Sometimes",
+      "4": "Most of the time",
+      "5": "Always",
+      "77": "We do not have this tax in this community",
+      "98": "Don’t know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      77,
+      98,
+      99
+    ]
+  },
+  "q30e": {
+    "variable": "q30e",
+    "question": "Do community members actually pay full amount of market taxes and levies",
+    "short_label": "Ordinary People Pay?",
+    "options": {
+      "1": "Never",
+      "2": "They hardly pay",
+      "3": "Sometimes",
+      "4": "Most of the time",
+      "5": "Always",
+      "77": "We do not have this tax in this community",
+      "98": "Don’t know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      77,
+      98,
+      99
+    ]
+  },
+  "q31": {
+    "variable": "q31",
+    "question": "Frequency that people in Nigeria avoid paying taxes to government",
+    "short_label": "Perceived Evasion Frequency",
+    "options": {
+      "1": "Never",
+      "2": "Rarely",
+      "3": "Often",
+      "4": "Always",
+      "98": "Don’t know"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "q33": {
+    "variable": "q33",
+    "question": "Penalty when getting caught for not paying taxes (perception)",
+    "short_label": "Expected Penalty for Evasion",
+    "options": {
+      "1": "Nothing",
+      "2": "A small penalty",
+      "3": "A medium penalty",
+      "4": "A large penalty",
+      "98": "Don’t know"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "q39": {
+    "variable": "q39",
+    "question": "Pay more or less tax now compared to three years ago?",
+    "short_label": "Paying More/Less Tax",
+    "options": {
+      "1": "More taxes now",
+      "2": "About the same amount of taxes",
+      "3": "Less tax now",
+      "98": "Don’t know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q40": {
+    "variable": "q40",
+    "question": "Quality of government services provided by State Govnmt compared to 3 yrs ago",
+    "short_label": "Tax Situation Better/Worse",
+    "options": {
+      "1": "Worse than before",
+      "2": "About the same as before",
+      "3": "Better than before",
+      "98": "Don’t know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q41": {
+    "variable": "q41",
+    "question": "Presence of bank or ATM in the area",
+    "short_label": "Paid More Than Required",
+    "options": {
+      "1": "Yes",
+      "2": "No",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q44": {
+    "variable": "q44",
+    "question": "Pay higher taxes for better services (S1) or lower taxes for worse services (S2)",
+    "short_label": "Taxes vs Services Statement",
+    "options": {
+      "1": "Agree With Statement 1",
+      "2": "Agree With Statement 2",
+      "3": "Agree With Neither",
+      "98": "Don’t know"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "q11": {
+    "variable": "q11",
+    "question": "Ownership of bank account in household",
+    "short_label": "Knows a Tax Office",
+    "options": {
+      "1": "Yes",
+      "2": "No",
+      "98": "Don’t Know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q20a": {
+    "variable": "q20a",
+    "question": "Required to pay general sales tax or VAT - awareness",
+    "short_label": "Liable: Income Tax",
+    "options": {
+      "0": "No, am not required to pay",
+      "1": "Yes, am required to pay",
+      "98": "Don’t know / Haven’t had a chance to find out"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "q20b": {
+    "variable": "q20b",
+    "question": "Required to pay personal income tax (PAYE) - awareness",
+    "short_label": "Liable: VAT",
+    "options": {
+      "0": "No, am not required to pay",
+      "1": "Yes, am required to pay",
+      "98": "Don’t know / Haven’t had a chance to find out"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "q20c": {
+    "variable": "q20c",
+    "question": "Required to pay personal income tax (self-assessment) - awareness",
+    "short_label": "Liable: Business Tax",
+    "options": {
+      "0": "No, am not required to pay",
+      "1": "Yes, am required to pay",
+      "98": "Don’t know / Haven’t had a chance to find out"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "q20d": {
+    "variable": "q20d",
+    "question": "Required to pay land use or property taxes - awareness",
+    "short_label": "Liable: Land Tax",
+    "options": {
+      "0": "No, am not required to pay",
+      "1": "Yes, am required to pay",
+      "98": "Don’t know / Haven’t had a chance to find out"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "q20e": {
+    "variable": "q20e",
+    "question": "Required to pay business premises registration fee - awareness",
+    "short_label": "Liable: LGA Levy",
+    "options": {
+      "0": "No, am not required to pay",
+      "1": "Yes, am required to pay",
+      "98": "Don’t know / Haven’t had a chance to find out"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "q22": {
+    "variable": "q22",
+    "question": "Have you ever refused to pay a taks or fee to the government?",
+    "short_label": "Has Paid Taxes",
+    "options": {
+      "1": "yes",
+      "2": "no",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      99
+    ]
+  },
+  "q45": {
+    "variable": "q45",
+    "question": "Do tax officials treat all ethnic groups the same?",
+    "short_label": "Ethnic Fairness",
+    "options": {
+      "1": "Treat all ethnic groups the same",
+      "2": "Favour some groups over others",
+      "98": "Don’t know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q46": {
+    "variable": "q46",
+    "question": "Do tax officials treat people from all religions the same?",
+    "short_label": "Religious Fairness",
+    "options": {
+      "1": "Treat people from all religions the same",
+      "2": "Favour people from some religions over others",
+      "98": "Don’t know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q47": {
+    "variable": "q47",
+    "question": "Do tax officials treat men and women the same?",
+    "short_label": "Gender Fairness",
+    "options": {
+      "1": "Treat men and women the same",
+      "2": "Favour one gender over the other",
+      "98": "Don’t know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  },
+  "q61": {
+    "variable": "q61",
+    "question": "If you would make a complaint, how confident are you it would be handled fairly?",
+    "short_label": "Confidence in Tax System",
+    "options": {
+      "1": "Not at all Confident",
+      "2": "Somewhat confident",
+      "3": "Very  Confident",
+      "98": "Don’t know (Don’t Read Out)"
+    },
+    "non_response_codes": [
+      98
+    ]
+  },
+  "region": {
+    "variable": "region",
+    "question": "Region (Nigeria)",
+    "short_label": "Geopolitical Zone",
+    "options": {
+      "1": "South East",
+      "2": "North East",
+      "3": "South South",
+      "4": "North Central",
+      "5": "South West",
+      "6": "North West"
+    },
+    "non_response_codes": []
+  },
+  "q34": {
+    "variable": "q34",
+    "question": "Perception on people avoiding taxes on income",
+    "short_label": "Tax Morale (target)",
+    "options": {
+      "1": "Not wrong at all",
+      "2": "Wrong but understandable",
+      "3": "Wrong and punishable",
+      "98": "Don’t know",
+      "99": "Refused"
+    },
+    "non_response_codes": [
+      98,
+      99
+    ]
+  }
+}

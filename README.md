@@ -1,0 +1,99 @@
+# taxmorale
+
+Public release layer for *A Machine Learning Approach to Predicting Tax Morale*
+(Deji Joseph, PGD Computer Science, University of Abuja).
+
+Serves the trained model, its evaluation results, the survey codebook, and
+aggregate compliance patterns from the NESG Nigeria Tax and Subsidy Perception
+Survey (2018–2019).
+
+> **Research output, not a production decision tool.** The model predicts a
+> self-reported *attitude* toward tax evasion, not observed compliance
+> behaviour. Probabilities are uncalibrated and no fairness audit has been
+> performed. It must not be used to make decisions about individuals.
+
+## Layout
+
+```
+taxmorale/
+├── apps/
+│   ├── api/     FastAPI service — /api, and serves the built frontend
+│   └── web/     Vite + React app — / (model card) and /insights
+├── model/v1/    versioned artifact bundle, vendored from pgd-project
+├── Dockerfile   single image: builds the web app, runs the API
+└── Caddyfile    host reverse proxy (TLS, one origin)
+```
+
+## Surfaces
+
+| Path | What it is |
+|---|---|
+| `/` | Model card — what the model is, how it was trained, what it cannot do |
+| `/insights` | Interactive explorer of observed compliance patterns |
+| `/api/v1/…` | Public API ([reference](/api/docs)) |
+| `/ask` | Natural-language query widget — **future work, not in this release** |
+
+A static billboard at `thedejijoseph.github.io/taxmorale` points here and stays
+up independently.
+
+## The model bundle
+
+`model/v1/` is built by `pgd-project`'s `export_artifacts.py` and vendored in
+whole. This repo never retrains, recomputes a metric, or re-derives a feature —
+if a number is wrong it is fixed upstream and a new bundle version is committed
+here.
+
+To update:
+
+```bash
+# in pgd-project
+uv run python export_artifacts.py --version v2
+uv run python export_artifacts.py --verify        # must pass before vendoring
+cp -R artifacts/v2 ../taxmorale/model/v2
+```
+
+Then set `TAXMORALE_BUNDLE_VERSION=v2`. Keep old versions in place so a
+deployment can be rolled back without rebuilding.
+
+## Development
+
+```bash
+# API
+cd apps/api && uv venv --python 3.12 && uv pip install -e .
+uv run uvicorn taxmorale_api.main:app --reload --port 8000
+uv run python test_api.py        # exercises every route in-process
+
+# Web (proxies /api to :8000)
+cd apps/web && npm install && npm run dev
+```
+
+## Deployment
+
+One container, one origin. The image builds the frontend and serves it from the
+same process as the API, so `/`, `/insights` and `/api` share an origin and no
+CORS configuration exists anywhere.
+
+```bash
+docker build -t taxmorale .
+docker run -p 8000:8000 taxmorale
+```
+
+On the VPS, a post-receive git hook builds the image and restarts the container;
+Caddy terminates TLS and reverse-proxies the domain to it. See `Caddyfile`.
+
+## Licence and attribution
+
+Code, trained model, and derived outputs: **MIT** (see `LICENSE`) — free to use,
+modify, and redistribute.
+
+The underlying survey data keeps its own open-access research terms, whose
+primary restriction is **attribution**. If you use this data or the derived
+files in `model/*/data/`, you must cite:
+
+> McCulloch, N., & Moerenhout, T. (2019). *Nigeria Tax and Subsidy Perception
+> Survey Dataset* [Data set]. Nigerian Economic Summit Group (NESG) and
+> International Centre for Tax and Development (ICTD), funded by the Bill &
+> Melinda Gates Foundation. https://www.ictd.ac/datasets/
+
+Citing this repository alone does not satisfy that requirement. Full detail,
+including exactly what is redistributed here, is in `DATA-LICENCE.md`.
