@@ -57,25 +57,30 @@ deployment can be rolled back without rebuilding.
 ## Development
 
 ```bash
-# API
-cd apps/api && uv venv --python 3.12 && uv pip install -e .
-uv run uvicorn taxmorale_api.main:app --reload --port 8000
-uv run python test_api.py        # exercises every route in-process
-
-# Web (proxies /api to :8000)
-cd apps/web && npm install && npm run dev
+./dev.sh            # API + web server, hot reload, http://localhost:5173
+./dev.sh --prod     # one process serving both, exactly as the container does
+./dev.sh --setup    # install dependencies and exit
 ```
 
-To exercise the production path — one process serving both surfaces — build the
-frontend first, then run the API alone:
+`dev.sh` installs anything missing on first run, waits for the API before
+starting the web server, and stops both on Ctrl-C. Ports are overridable:
+`API_PORT=9000 WEB_PORT=5200 ./dev.sh`.
+
+Browse the app on the **web** port in dev mode — Vite proxies `/api` to the API
+port, so the app's bare `/api/...` paths work exactly as they do in production.
+
+Use `--prod` to check anything routing-related before deploying: it builds the
+frontend and lets the API serve it, which is what the image does. The API serves
+`dist/` when it exists and falls back to `index.html` for client-side routes, so
+`/insights` survives a refresh or a direct link.
+
+Running the pieces by hand, if you prefer:
 
 ```bash
-cd apps/web && npm run build      # emits apps/web/dist
-cd ../api && uv run uvicorn taxmorale_api.main:app --port 8000
+cd apps/api && uv run uvicorn taxmorale_api.main:app --reload --port 8000
+uv run python test_api.py        # exercises every route in-process
+cd apps/web && npm run dev
 ```
-
-The API serves `dist/` when it exists and falls back to `index.html` for
-client-side routes, so `/insights` survives a refresh or a direct link.
 
 ## Deployment
 
