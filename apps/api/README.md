@@ -8,10 +8,14 @@ results, the survey codebook, and aggregate compliance patterns.
 ```bash
 uv venv --python 3.12
 uv pip install -e .
-uv run uvicorn taxmorale_api.main:app --reload --port 8000
+uv run uvicorn taxmorale_api.main:app --reload --port 2001
 ```
 
-Interactive docs at <http://localhost:8000/api/docs>.
+Interactive docs at <http://localhost:2001/api/docs>.
+
+Usually you want `./dev.sh` from the repository root instead, which runs this
+alongside the frontend behind a proxy on :2000 — the single origin the app
+assumes in production.
 
 ## Where the data comes from
 

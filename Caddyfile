@@ -1,0 +1,34 @@
+# Local development proxy — used by ./dev.sh, not by the deployment.
+#
+# In production a single uvicorn process serves the built frontend and the API,
+# and Traefik routes the hostname to it. Locally the two run separately so both
+# can hot-reload, which would split them across two ports and two origins. This
+# puts them back behind one entry point, so the app sees the same single-origin
+# world it will see when deployed: bare /api/... paths, no CORS, working SPA
+# deep links.
+
+{
+	# No admin API: it defaults to :2019 and would collide with any other Caddy
+	# already running on the machine.
+	admin off
+	# These are plain ports on localhost; never try to provision certificates.
+	auto_https off
+}
+
+:{$TAXMORALE_PROXY_PORT:2000} {
+	handle /api/* {
+		reverse_proxy 127.0.0.1:{$TAXMORALE_API_PORT:2001}
+	}
+
+	# Everything else is the frontend, including Vite's own client assets and
+	# the HMR websocket, which reverse_proxy upgrades automatically.
+	handle {
+		reverse_proxy 127.0.0.1:{$TAXMORALE_WEB_PORT:2002}
+	}
+
+	log {
+		output stderr
+		format console
+		level ERROR
+	}
+}

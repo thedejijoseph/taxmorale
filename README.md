@@ -25,12 +25,12 @@ taxmorale/
 
 ## Surfaces
 
-| Path | What it is |
-|---|---|
-| `/` | Model card — what the model is, how it was trained, what it cannot do |
-| `/insights` | Interactive explorer of observed compliance patterns |
-| `/api/v1/…` | Public API ([reference](/api/docs)) |
-| `/ask` | Natural-language query widget — **future work, not in this release** |
+| Path           | What it is                                                                 |
+| -------------- | -------------------------------------------------------------------------- |
+| `/`          | Model card — what the model is, how it was trained, what it cannot do     |
+| `/insights`  | Interactive explorer of observed compliance patterns                       |
+| `/api/v1/…` | Public API ([reference](/api/docs))                                         |
+| `/ask`       | Natural-language query widget —**future work, not in this release** |
 
 A static billboard at `thedejijoseph.github.io/taxmorale` points here and stays
 up independently.
@@ -57,27 +57,39 @@ deployment can be rolled back without rebuilding.
 ## Development
 
 ```bash
-./dev.sh            # API + web server, hot reload, http://localhost:5173
-./dev.sh --prod     # one process serving both, exactly as the container does
+./dev.sh            # run the app → http://localhost:2000
 ./dev.sh --setup    # install dependencies and exit
 ```
 
-`dev.sh` installs anything missing on first run, waits for the API before
-starting the web server, and stops both on Ctrl-C. Ports are overridable:
-`API_PORT=9000 WEB_PORT=5200 ./dev.sh`.
+Requires `uv`, Node 20+, and `caddy` (`brew install caddy`). Dependencies are
+installed on first run; Ctrl-C stops everything.
 
-Browse the app on the **web** port in dev mode — Vite proxies `/api` to the API
-port, so the app's bare `/api/...` paths work exactly as they do in production.
+Three processes, one entry point:
 
-Use `--prod` to check anything routing-related before deploying: it builds the
-frontend and lets the API serve it, which is what the image does. The API serves
-`dist/` when it exists and falls back to `index.html` for client-side routes, so
-`/insights` survives a refresh or a direct link.
+| Process | Port | Role |
+| --- | --- | --- |
+| `caddy` | **2000** | routes `/api` to the API, everything else to Vite |
+| `uvicorn --reload` | 2001 | the API |
+| `vite` | 2002 | the frontend, hot reload |
+
+The 2000–2002 block is chosen to stay out of the way: unlike 3000, 5173 or 8000,
+it is rarely already taken by another dev server.
+
+**Browse the proxy port.** It reproduces production's single origin, where one
+process serves both — so the app's bare `/api/...` paths, SPA deep links and the
+absence of CORS all behave here as they will deployed. Reaching the services
+directly works but is not the shape the app expects.
+
+Ports are overridable: `PROXY_PORT=4000 API_PORT=9000 ./dev.sh`.
+
+`Caddyfile` is for this local setup only. The deployment has no proxy of its
+own — Traefik routes the hostname to the container, and uvicorn serves the built
+frontend from the same process as the API.
 
 Running the pieces by hand, if you prefer:
 
 ```bash
-cd apps/api && uv run uvicorn taxmorale_api.main:app --reload --port 8000
+cd apps/api && uv run uvicorn taxmorale_api.main:app --reload --port 2001
 uv run python test_api.py        # exercises every route in-process
 cd apps/web && npm run dev
 ```
@@ -103,11 +115,11 @@ serves the frontend and the API together, so Traefik routes straight to it. If
 the two are ever split into separate services, that is the point to reintroduce
 a proxy for path routing.
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `PORT` | `8000` | Port the app listens on |
-| `TAXMORALE_MODEL_ROOT` | `/app/model` | Where bundles live |
-| `TAXMORALE_BUNDLE_VERSION` | `v1` | Which bundle to serve |
+| Variable                     | Default        | Purpose                 |
+| ---------------------------- | -------------- | ----------------------- |
+| `PORT`                     | `8000`       | Port the app listens on |
+| `TAXMORALE_MODEL_ROOT`     | `/app/model` | Where bundles live      |
+| `TAXMORALE_BUNDLE_VERSION` | `v1`         | Which bundle to serve   |
 
 ## Licence and attribution
 
