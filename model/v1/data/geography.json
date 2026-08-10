@@ -1,0 +1,302 @@
+{
+  "regions": [
+    {
+      "id": 1,
+      "name": "North Central",
+      "n": 2410,
+      "morale_rate": 0.7419
+    },
+    {
+      "id": 2,
+      "name": "South East",
+      "n": 2029,
+      "morale_rate": 0.791
+    },
+    {
+      "id": 3,
+      "name": "South South",
+      "n": 2347,
+      "morale_rate": 0.7695
+    },
+    {
+      "id": 4,
+      "name": "South West",
+      "n": 2797,
+      "morale_rate": 0.6403
+    },
+    {
+      "id": 5,
+      "name": "North West",
+      "n": 3301,
+      "morale_rate": 0.774
+    },
+    {
+      "id": 6,
+      "name": "North East",
+      "n": 2159,
+      "morale_rate": 0.7161
+    }
+  ],
+  "states": [
+    {
+      "name": "Abia",
+      "region_id": 2,
+      "region_name": "South East",
+      "n": 1137,
+      "morale_rate": 0.7766
+    },
+    {
+      "name": "Adamawa",
+      "region_id": 6,
+      "region_name": "North East",
+      "n": 233,
+      "morale_rate": 0.8197
+    },
+    {
+      "name": "Akwa Ibom",
+      "region_id": 3,
+      "region_name": "South South",
+      "n": 277,
+      "morale_rate": 0.8448
+    },
+    {
+      "name": "Anambra",
+      "region_id": 2,
+      "region_name": "South East",
+      "n": 268,
+      "morale_rate": 0.694
+    },
+    {
+      "name": "Bauchi",
+      "region_id": 6,
+      "region_name": "North East",
+      "n": 1174,
+      "morale_rate": 0.6533
+    },
+    {
+      "name": "Bayelsa",
+      "region_id": 3,
+      "region_name": "South South",
+      "n": 111,
+      "morale_rate": 0.8739
+    },
+    {
+      "name": "Benue",
+      "region_id": 1,
+      "region_name": "North Central",
+      "n": 292,
+      "morale_rate": 0.8699
+    },
+    {
+      "name": "Borno",
+      "region_id": 6,
+      "region_name": "North East",
+      "n": 300,
+      "morale_rate": 0.9067
+    },
+    {
+      "name": "Cross River",
+      "region_id": 3,
+      "region_name": "South South",
+      "n": 199,
+      "morale_rate": 0.8543
+    },
+    {
+      "name": "Delta",
+      "region_id": 3,
+      "region_name": "South South",
+      "n": 285,
+      "morale_rate": 0.7509
+    },
+    {
+      "name": "Ebonyi",
+      "region_id": 2,
+      "region_name": "South East",
+      "n": 141,
+      "morale_rate": 0.7447
+    },
+    {
+      "name": "Edo",
+      "region_id": 3,
+      "region_name": "South South",
+      "n": 232,
+      "morale_rate": 0.7414
+    },
+    {
+      "name": "Ekiti",
+      "region_id": 4,
+      "region_name": "South West",
+      "n": 170,
+      "morale_rate": 0.7
+    },
+    {
+      "name": "Enugu",
+      "region_id": 2,
+      "region_name": "South East",
+      "n": 209,
+      "morale_rate": 0.8708
+    },
+    {
+      "name": "FCT Abuja",
+      "region_id": 1,
+      "region_name": "North Central",
+      "n": 99,
+      "morale_rate": 0.6768
+    },
+    {
+      "name": "Gombe",
+      "region_id": 6,
+      "region_name": "North East",
+      "n": 165,
+      "morale_rate": 0.7576
+    },
+    {
+      "name": "Imo",
+      "region_id": 2,
+      "region_name": "South East",
+      "n": 274,
+      "morale_rate": 0.9088
+    },
+    {
+      "name": "Jigawa",
+      "region_id": 5,
+      "region_name": "North West",
+      "n": 308,
+      "morale_rate": 0.8312
+    },
+    {
+      "name": "Kaduna",
+      "region_id": 5,
+      "region_name": "North West",
+      "n": 440,
+      "morale_rate": 0.8159
+    },
+    {
+      "name": "Kano",
+      "region_id": 5,
+      "region_name": "North West",
+      "n": 1556,
+      "morale_rate": 0.7719
+    },
+    {
+      "name": "Katsina",
+      "region_id": 5,
+      "region_name": "North West",
+      "n": 401,
+      "morale_rate": 0.8653
+    },
+    {
+      "name": "Kebbi",
+      "region_id": 5,
+      "region_name": "North West",
+      "n": 218,
+      "morale_rate": 0.6927
+    },
+    {
+      "name": "Kogi",
+      "region_id": 1,
+      "region_name": "North Central",
+      "n": 238,
+      "morale_rate": 0.6555
+    },
+    {
+      "name": "Kwara",
+      "region_id": 1,
+      "region_name": "North Central",
+      "n": 167,
+      "morale_rate": 0.6347
+    },
+    {
+      "name": "Lagos",
+      "region_id": 4,
+      "region_name": "South West",
+      "n": 619,
+      "morale_rate": 0.6397
+    },
+    {
+      "name": "Nasarawa",
+      "region_id": 1,
+      "region_name": "North Central",
+      "n": 1102,
+      "morale_rate": 0.6815
+    },
+    {
+      "name": "Niger",
+      "region_id": 1,
+      "region_name": "North Central",
+      "n": 287,
+      "morale_rate": 0.8711
+    },
+    {
+      "name": "Ogun",
+      "region_id": 4,
+      "region_name": "South West",
+      "n": 1146,
+      "morale_rate": 0.5689
+    },
+    {
+      "name": "Ondo",
+      "region_id": 4,
+      "region_name": "South West",
+      "n": 250,
+      "morale_rate": 0.648
+    },
+    {
+      "name": "Osun",
+      "region_id": 4,
+      "region_name": "South West",
+      "n": 246,
+      "morale_rate": 0.752
+    },
+    {
+      "name": "Oyo",
+      "region_id": 4,
+      "region_name": "South West",
+      "n": 366,
+      "morale_rate": 0.7568
+    },
+    {
+      "name": "Plateau",
+      "region_id": 1,
+      "region_name": "North Central",
+      "n": 225,
+      "morale_rate": 0.9067
+    },
+    {
+      "name": "Rivers",
+      "region_id": 3,
+      "region_name": "South South",
+      "n": 1243,
+      "morale_rate": 0.7393
+    },
+    {
+      "name": "Sokoto",
+      "region_id": 5,
+      "region_name": "North West",
+      "n": 254,
+      "morale_rate": 0.7323
+    },
+    {
+      "name": "Taraba",
+      "region_id": 6,
+      "region_name": "North East",
+      "n": 137,
+      "morale_rate": 0.6715
+    },
+    {
+      "name": "Yobe",
+      "region_id": 6,
+      "region_name": "North East",
+      "n": 150,
+      "morale_rate": 0.66
+    },
+    {
+      "name": "Zamfara",
+      "region_id": 5,
+      "region_name": "North West",
+      "n": 124,
+      "morale_rate": 0.4435
+    }
+  ],
+  "note": "State is not a model input. It selects the region the model is given, and pre-fills typical answers; predictions are region-level. Rates are observed survey values, not predictions."
+}
