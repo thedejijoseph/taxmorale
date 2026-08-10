@@ -66,7 +66,7 @@ fi
 check_port() {
   if lsof -ti :"$1" >/dev/null 2>&1; then
     die "Port $1 is already in use ($2).
-   Free it, or re-run with a different port:  $3=$(( $1 + 1 )) ./dev.sh"
+   Free it, or re-run with a different port:  $3=$(( $1 + 10 )) ./dev.sh"
   fi
 }
 

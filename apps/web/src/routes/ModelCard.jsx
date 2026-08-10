@@ -1,4 +1,10 @@
+import { Suspense, lazy } from 'react'
+
 import { useApi } from '../api.js'
+
+// Recharts is the bulk of the bundle and this section sits below the fold, so
+// the page paints before it arrives.
+const MoraleExplorer = lazy(() => import('../components/MoraleExplorer.jsx'))
 
 const pct = (v) => `${(v * 100).toFixed(1)}%`
 
@@ -107,6 +113,18 @@ export default function ModelCard() {
             ))}
           </ol>
         )}
+      </section>
+
+      <section>
+        <h2>How tax morale varies across the survey</h2>
+        <p className="note">
+          Observed rates, not model predictions. Computed from respondents who
+          actually answered — never from imputed values — with 95% Wilson
+          confidence intervals.
+        </p>
+        <Suspense fallback={<p className="muted">Loading chart…</p>}>
+          <MoraleExplorer />
+        </Suspense>
       </section>
 
       <section>

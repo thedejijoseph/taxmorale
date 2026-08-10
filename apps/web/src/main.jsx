@@ -1,14 +1,11 @@
-import React, { Suspense, lazy } from 'react'
+import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import ModelCard from './routes/ModelCard.jsx'
+import Insights from './routes/Insights.jsx'
 import Layout from './Layout.jsx'
 import './styles.css'
-
-// Recharts is the bulk of the bundle and only /insights needs it, so the model
-// card — the page most people land on — does not pay for it.
-const Insights = lazy(() => import('./routes/Insights.jsx'))
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -16,14 +13,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<ModelCard />} />
-          <Route
-            path="/insights"
-            element={
-              <Suspense fallback={<p className="muted">Loading charts…</p>}>
-                <Insights />
-              </Suspense>
-            }
-          />
+          <Route path="/insights" element={<Insights />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
