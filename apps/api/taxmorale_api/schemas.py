@@ -73,11 +73,21 @@ class PredictResponse(BaseModel):
     disclaimer: str
 
 
+class Choice(BaseModel):
+    """One selectable answer, already in the encoding /predict expects."""
+    value: float
+    label: str
+
+
 class FeatureSpec(BaseModel):
     feature: str
     label: str
     question: str
     options: dict[int, str]
+    # `options` are the raw codebook codes; `choices` are what to submit. They
+    # differ wherever the pipeline re-encodes — raw 2 ("No") becomes 0, and the
+    # confidence scale is reversed — so a form must build itself from `choices`.
+    choices: list[Choice]
     median: float
     importance: float
     importance_rank: int

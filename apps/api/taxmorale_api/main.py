@@ -23,7 +23,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .bundle import bundle
-from .schemas import (Contribution, FeatureSpec, PredictRequest,
+from .schemas import (Choice, Contribution, FeatureSpec, PredictRequest,
                       PredictResponse, SummaryGroup, band_for)
 
 DISCLAIMER = (
@@ -133,12 +133,24 @@ def features():
             label=entry.get("short_label", name),
             question=entry.get("question", ""),
             options={int(k): v for k, v in entry.get("options", {}).items()},
+            choices=[Choice(**c) for c in bundle.choices_for(name)],
             median=float(bundle.medians[bundle.index_of(name)]),
             importance=float(row["importance"]) if row is not None else 0.0,
             importance_rank=(int(imp.index.get_loc(name)) + 1
                              if name in imp.index else 0),
         ))
     return out
+
+
+@app.get(f"{V1}/geography", tags=["results"])
+def geography():
+    """
+    States and zones, with observed morale rates.
+
+    State is not a model input: it selects the zone the model is given. Two
+    states in the same zone with identical answers get identical predictions.
+    """
+    return bundle.geography
 
 
 @app.get(f"{V1}/codebook", tags=["codebook"])

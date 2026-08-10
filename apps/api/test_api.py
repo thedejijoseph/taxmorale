@@ -98,6 +98,45 @@ check("GET /figures/{name}", r.status_code == 200 and r.headers["content-type"] 
 check("  traversal blocked",
       client.get("/api/v1/figures/..%2F..%2Fmanifest.json").status_code == 404)
 
+print("\nGEOGRAPHY")
+r = client.get("/api/v1/geography")
+geo = r.json()
+check("GET /geography", r.status_code == 200)
+check("  6 zones", len(geo["regions"]) == 6, str(len(geo["regions"])))
+check("  37 states", len(geo["states"]) == 37, str(len(geo["states"])))
+check("  every state maps to a zone",
+      all(1 <= s["region_id"] <= 6 for s in geo["states"]))
+zam = next(s for s in geo["states"] if s["name"] == "Zamfara")
+check("  Zamfara in North West", zam["region_name"] == "North West", zam["region_name"])
+check("  carries observed rate", abs(zam["morale_rate"] - 0.4435) < 0.01,
+      str(zam["morale_rate"]))
+check("  note states the region-level limit", "not a model input" in geo["note"])
+
+print("\nENCODED CHOICES")
+# The codebook lists raw survey codes, but /predict expects encoded values.
+# A form built on raw codes would send 2 for "No", which encodes to something
+# else entirely — so /features must hand back encoded values.
+specs = {f["feature"]: f for f in client.get("/api/v1/features").json()}
+q22 = {c["label"]: c["value"] for c in specs["q22"]["choices"]}
+check("q22 yes/no encoded to 1/0", q22.get("yes") == 1 and q22.get("no") == 0, str(q22))
+# JSON object keys are strings, so the raw codes arrive as "1"/"2"/"99".
+check("  raw codebook keeps its own codes",
+      {1, 2} <= {int(k) for k in specs["q22"]["options"]},
+      str(specs["q22"]["options"]))
+check("  non-response codes not offered", 99 not in {c["value"] for c in specs["q22"]["choices"]},
+      str([c["value"] for c in specs["q22"]["choices"]]))
+check("  q33 drops 'Don't know' (98)", 98 not in {c["value"] for c in specs["q33"]["choices"]},
+      str([c["value"] for c in specs["q33"]["choices"]]))
+gender = {c["label"]: c["value"] for c in specs["gender"]["choices"]}
+check("gender encoded to 1/0", set(gender.values()) == {1.0, 0.0}, str(gender))
+q61 = {c["label"].strip(): c["value"] for c in specs["q61"]["choices"]}
+check("q61 reversed by ordinal_inv", q61.get("Very  Confident") == 1.0, str(q61))
+check("region choices are zone names",
+      specs["region"]["choices"][0]["label"] == "North Central",
+      specs["region"]["choices"][0]["label"])
+check("every choice value is submittable",
+      all(isinstance(c["value"], float) for s in specs.values() for c in s["choices"]))
+
 print("\nPREDICT")
 r = client.post("/api/v1/predict", json={"responses": {}})
 base = r.json()

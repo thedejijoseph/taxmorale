@@ -7,6 +7,7 @@
   --accent-soft: #eaf3ee;
   --warn-bg: #fdf6e7;
   --warn-line: #e6d3a3;
+  --on-accent: #ffffff;
   --max: 62rem;
 }
 
@@ -20,6 +21,7 @@
     --accent-soft: #1b2a22;
     --warn-bg: #2a2418;
     --warn-line: #4d4126;
+    --on-accent: #10231a;
   }
 }
 
@@ -142,3 +144,50 @@ select {
 }
 
 .wrap-cell { white-space: normal; max-width: 22rem; }
+
+/* ── prediction form ─────────────────────────────────────────────────────── */
+.predict .fields {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.1rem; margin-block: 1.25rem;
+}
+.field label {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 0.5rem; margin-bottom: 0.3rem;
+}
+.field-label { font-size: 0.92rem; font-weight: 550; }
+.field-weight {
+  font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums;
+  background: var(--accent-soft); border-radius: 3px; padding: 0.05rem 0.35rem;
+}
+.field select { width: 100%; }
+.field-help {
+  margin: 0.3rem 0 0; font-size: 0.78rem; color: var(--muted); line-height: 1.45;
+  max-width: none;
+}
+.field-state { max-width: 22rem; margin-bottom: 1.5rem; }
+
+.predict .actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.25rem; }
+.small { font-size: 0.82rem; }
+
+button.btn-primary {
+  font: inherit; font-size: 0.94rem; font-weight: 550; cursor: pointer;
+  padding: 0.5rem 1.2rem; border-radius: 6px;
+  background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent);
+}
+button.btn-primary:disabled { opacity: 0.6; cursor: default; }
+button.linkish {
+  font: inherit; font-size: 0.88rem; cursor: pointer; padding: 0;
+  background: none; border: 0; color: var(--accent); text-decoration: underline;
+}
+
+.result {
+  margin-top: 1.75rem; padding: 1.25rem; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--accent-soft);
+}
+.result-band {
+  font-weight: 620; font-size: 1.05rem; margin-bottom: 1rem;
+  padding-left: 0.7rem; border-left: 3px solid var(--accent);
+}
+.band-high, .band-elevated { border-left-color: #c2492f; }
+.result .facts { margin-bottom: 0.5rem; }
+.result .facts dd small { display: block; font-size: 0.75rem; font-weight: 400; color: var(--muted); }

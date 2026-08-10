@@ -121,5 +121,46 @@ class Bundle:
     def describe(self, variable: str) -> dict | None:
         return self.codebook.get(variable.lower())
 
+    @cached_property
+    def geography(self) -> dict:
+        return json.loads((self.root / "data" / "geography.json").read_text())
+
+    def choices_for(self, feature: str) -> list[dict]:
+        """
+        Selectable answers for a feature, in the encoding /predict expects.
+
+        The codebook lists raw survey codes, but the pipeline re-encodes several
+        of them: yes/no items become 1/0, and confidence is reversed. Submitting
+        raw codes for those would quietly feed the model the wrong values, so the
+        translation is done here rather than left to each caller.
+        """
+        if feature == "region":
+            return [{"value": float(r["id"]), "label": r["name"]}
+                    for r in self.geography["regions"]]
+
+        entry = self.describe(feature)
+        if not entry or not entry["options"]:
+            return []
+        options = {int(k): v for k, v in entry["options"].items()}
+
+        encoding = self.params["encodings"].get(feature)
+        bounds = self.params["encoding_ranges"].get(feature)
+
+        if encoding in ("binary_yn", "binary_yn_inv", "binary_yn_inv2", "trust"):
+            # Only codes 1 and 2 survive encoding; everything else is missing.
+            return [{"value": v, "label": options[code]}
+                    for code, v in ((1, 1.0), (2, 0.0)) if code in options]
+
+        if encoding in ("ordinal", "ordinal_inv") and bounds:
+            low, high = bounds
+            in_range = {c: t for c, t in options.items() if low <= c <= high}
+            if encoding == "ordinal":
+                pairs = [(float(c), t) for c, t in in_range.items()]
+            else:
+                pairs = [(float((high + 1) - c), t) for c, t in in_range.items()]
+            return [{"value": v, "label": t} for v, t in sorted(pairs)]
+
+        return [{"value": float(c), "label": t} for c, t in sorted(options.items())]
+
 
 bundle = Bundle(MODEL_ROOT, BUNDLE_VERSION)
